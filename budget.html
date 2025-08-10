@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Tracker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f0f9f8;
+      padding: 2rem;
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #007a99;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 0.8rem 1.5rem;
+      background-color: #007a99;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #005f73;
+    }
+
+    .budget-display {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      border-radius: 15px;
+      background: #e3f7f5;
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .expense-list {
+      margin-top: 1.5rem;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      background: #f8f8f8;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border-left: 5px solid #007a99;
+      border-radius: 8px;
+    }
+
+    .alert {
+      color: red;
+      font-weight: bold;
+      margin-top: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💸 Budget Tracker</h1>
+
+    <div class="form-group">
+      <label for="initialBudget">Initial Budget (₹):</label>
+      <input type="number" id="initialBudget" placeholder="Enter your total budget" />
+    </div>
+
+    <div class="form-group">
+      <label for="expenseName">Expense Name:</label>
+      <input type="text" id="expenseName" placeholder="e.g., Food, Travel, Movie" />
+    </div>
+
+    <div class="form-group">
+      <label for="expenseAmount">Expense Amount (₹):</label>
+      <input type="number" id="expenseAmount" placeholder="Enter expense amount" />
+    </div>
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <div class="budget-display">
+      <span>Total Budget: ₹<span id="totalBudget">0</span></span>
+      <span>Remaining: ₹<span id="remainingBudget">0</span></span>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <div class="expense-list" id="expenseList">
+      <!-- Expenses will be listed here -->
+    </div>
+  </div>
+
+  <script>
+    let totalBudget = 0;
+    let remaining = 0;
+    const totalBudgetEl = document.getElementById("totalBudget");
+    const remainingBudgetEl = document.getElementById("remainingBudget");
+    const alertEl = document.getElementById("alert");
+
+    function addExpense() {
+      const budgetInput = document.getElementById("initialBudget");
+      const nameInput = document.getElementById("expenseName");
+      const amountInput = document.getElementById("expenseAmount");
+
+      if (budgetInput.value && totalBudget === 0) {
+        totalBudget = parseInt(budgetInput.value);
+        remaining = totalBudget;
+        updateBudgetDisplay();
+        budgetInput.disabled = true;
+      }
+
+      const name = nameInput.value.trim();
+      const amount = parseInt(amountInput.value);
+
+      if (!name || isNaN(amount) || amount <= 0) {
+        alertEl.textContent = "Please enter a valid expense name and amount.";
+        return;
+      }
+
+      if (amount > remaining) {
+        alertEl.textContent = "⚠ You don't have enough remaining budget!";
+        return;
+      }
+
+      alertEl.textContent = "";
+
+      // Subtract and update UI
+      remaining -= amount;
+      updateBudgetDisplay();
+      addExpenseToList(name, amount);
+
+      nameInput.value = "";
+      amountInput.value = "";
+    }
+
+    function updateBudgetDisplay() {
+      totalBudgetEl.textContent = totalBudget;
+      remainingBudgetEl.textContent = remaining;
+    }
+
+    function addExpenseToList(name, amount) {
+      const expenseList = document.getElementById("expenseList");
+      const item = document.createElement("div");
+      item.className = "expense-item";
+      item.innerHTML = `<span>${name}</span><span>₹${amount}</span>`;
+      expenseList.appendChild(item);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlog - Explore Your Dream Destinations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e9f5f2;
+      color: #333;
+    }
+
+    nav {
+      background: #007a99;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    nav h1 {
+      font-size: 2rem;
+    }
+
+    .nav-buttons a {
+      margin-left: 20px;
+      text-decoration: none;
+      background: white;
+      color: #007a99;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-buttons a:hover {
+      background: #d9f3f1;
+      color: #005f73;
+    }
+
+    header {
+      background: url('images/view.jpg') no-repeat center center/cover;
+      height: 65vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 128, 128, 0.5);
+      z-index: 0;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    header h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    #search-container input {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 30px;
+      width: 60vw;
+      max-width: 600px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      outline: none;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #007a99;
+      text-align: center;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card .content {
+      padding: 1rem;
+    }
+
+    .card .content h3 {
+      margin-bottom: 10px;
+      color: #007a99;
+    }
+
+    .card .content p {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Wanderlog</h1>
+    <div class="nav-buttons">
+      <a href="/journal.html">Journal</a>
+      <a href="/budget.html">Budget</a>
+    </div>
+  </nav>
+
+  <header>
+    <h2>Explore. Experience. Journal it.</h2>
+    <p>Discover new destinations, activities, food & more</p>
+    <div id="search-container">
+      <input type="text" id="searchInput" placeholder="Search for a destination..." onkeydown="handleSearch(event)" />
+    </div>
+  </header>
+
+  <main>
+    <div id="results"></div>
+  </main>
+
+  <script>
+    async function handleSearch(event) {
+      if (event.key === "Enter") {
+        const query = document.getElementById("searchInput").value;
+
+        const res = await fetch(`http://localhost:3000/search-trips?destination=${encodeURIComponent(query)}`);
+        if (!res.ok) {
+          const msg = await res.text();
+          alert(msg);
+          return;
+        }
+
+        const data = await res.json();
+        showResults(data);
+      }
+    }
+
+    function showResults(data) {
+      const container = document.getElementById("results");
+
+      if (data.length === 0) {
+        container.innerHTML = "<p>No trips found for this destination.</p>";
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="section">
+          <h2>Trips to ${data[0].Destination}</h2>
+          <div class="card-container">
+            ${data.map(trips => `
+              <div class="card">
+                <img src="${trips.Images?.[0] || 'default.jpg'}" alt="Trip image">
+                <div class="content">
+                  <h3>${trips.Destination}</h3>
+                  <p><strong>Food:</strong> ${trips.Food || 'Not specified'}</p>
+                  <p><strong>Activities:</strong> ${trips.Activities || 'Not listed'}</p>
+                  <p>${trips.Description || ''}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>-->
+<body>
+  <!-- Your existing HTML content -->
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlog - Explore Your Dream Destinations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e9f5f2;
+      color: #333;
+    }
+
+    nav {
+      background: #007a99;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    nav h1 {
+      font-size: 2rem;
+    }
+
+    .nav-buttons a {
+      margin-left: 20px;
+      text-decoration: none;
+      background: white;
+      color: #007a99;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-buttons a:hover {
+      background: #d9f3f1;
+      color: #005f73;
+    }
+
+    header {
+      background: url('images/view.jpg') no-repeat center center/cover;
+      height: 65vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 128, 128, 0.5);
+      z-index: 0;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    header h2 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    #search-container {
+      position: relative;
+      width: 60vw;
+      max-width: 600px;
+    }
+
+    #search-container input {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 30px;
+      width: 100%;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      outline: none;
+    }
+
+    #searchStatus {
+      position: absolute;
+      bottom: -25px;
+      left: 0;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #007a99;
+      text-align: center;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card .content {
+      padding: 1rem;
+    }
+
+    .card .content h3 {
+      margin-bottom: 10px;
+      color: #007a99;
+    }
+
+    .card .content p {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .error-message {
+      color: #e74c3c;
+      text-align: center;
+      margin: 2rem 0;
+      font-weight: bold;
+    }
+
+    .category-section {
+      margin-top: 15px;
+    }
+
+    .category-section h4 {
+      color: #007a99;
+      margin-bottom: 5px;
+    }
+
+    .category-section ul {
+      padding-left: 20px;
+    }
+
+    .category-section li {
+      margin-bottom: 3px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      #search-container {
+        width: 80vw;
+      }
+      
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Wanderlog</h1>
+    <div class="nav-buttons">
+      <a href="/journal.html">Journal</a>
+      <a href="/budget.html">Budget</a>
+    </div>
+  </nav>
+
+  <header>
+    <h2>Explore. Experience. Journal it.</h2>
+    <p>Discover new destinations, activities, food & more</p>
+    <div id="search-container">
+      <input type="text" id="searchInput" placeholder="Search for a destination...">
+      <div id="searchStatus"></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="results"></div>
+  </main>
+
+  <script>
+    // Wait for DOM to load
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchInput');
+      const resultsContainer = document.getElementById('results');
+      const searchStatus = document.getElementById('searchStatus');
+      
+      // Attach event listener
+      searchInput.addEventListener('keydown', async (event) => {
+        if (event.key === 'Enter') {
+          const query = searchInput.value.trim();
+          
+          if (!query) {
+            resultsContainer.innerHTML = '<p class="error-message">Please enter a destination</p>';
+            return;
+          }
+          
+          try {
+            // Show loading state
+            searchStatus.innerHTML = '<span class="loading"></span> Searching...';
+            resultsContainer.innerHTML = '';
+            
+            const response = await fetch(`http://localhost:3000/search-trips?destination=${encodeURIComponent(query)}`);
+            
+            if (!response.ok) {
+              throw new Error(await response.text() || 'Search failed');
+            }
+            
+            const data = await response.json();
+            showResults(data);
+            searchStatus.innerHTML = '';
+          } catch (error) {
+            resultsContainer.innerHTML = <p class="error-message">${error.message}</p>;
+            searchStatus.innerHTML = '';
+            console.error('Search error:', error);
+          }
+        }
+      });
+      
+      function showResults(data) {
+        if (!data || data.length === 0) {
+          resultsContainer.innerHTML = '<p style="text-align:center;">No trips found for this destination</p>';
+          return;
+        }
+        
+        resultsContainer.innerHTML = `
+          <div class="section">
+            <h2>Trips to ${data[0].Destination}</h2>
+            <div class="card-container">
+              ${data.map(trip => `
+                <div class="card">
+                  <img src="${trip.Images?.[0] || 'images/default.jpg'}" alt="${trip.Destination}">
+                  <div class="content">
+                    <h3>${trip.Destination}</h3>
+                    ${trip.Description ? <p>${trip.Description}</p> : ''}
+                    
+                    ${trip.Activities?.length ? `
+                      <div class="category-section">
+                        <h4>Activities</h4>
+                        <ul>
+                          ${trip.Activities.map(activity => <li>${activity}</li>).join('')}
+                        </ul>
+                      </div>
+                    ` : ''}
+                    
+                    ${trip.Food?.length ? `
+                      <div class="category-section">
+                        <h4>Food & Dining</h4>
+                        <ul>
+                          ${trip.Food.map(food => <li>${food}</li>).join('')}
+                        </ul>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
